@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101225">
+  <title>周晴瑄的遊戲基地</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d1b;
+      --panel: rgba(24, 28, 54, .88);
+      --text: #f5f6ff;
+      --muted: #aeb4d0;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #eef2ff;
+      --panel: rgba(255,255,255,.9);
+      --text: #171a35;
+      --muted: #5d6480;
+      --border: rgba(31,41,80,.13);
+      --shadow: 0 22px 55px rgba(57,67,120,.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(139,92,246,.25), transparent 38%),
+        radial-gradient(ellipse at 90% 75%, rgba(34,211,238,.16), transparent 35%),
+        var(--bg);
+      transition: background .3s, color .3s;
+    }
+    .wrap { width: min(1100px, 92%); margin: auto; padding: 30px 0 55px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:1px; }
+    .brand-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 25px #8b5cf655; }
+    .theme-btn {
+      border:1px solid var(--border); color:var(--text); background:var(--panel);
+      border-radius:999px; padding:10px 15px; cursor:pointer; font-size:14px;
+      transition:transform .2s, border-color .2s;
+    }
+    .theme-btn:hover { transform:translateY(-2px); border-color:var(--accent2); }
+    .hero { text-align:center; padding:78px 12px 55px; }
+    .eyebrow { display:inline-block; color:var(--accent2); font-size:12px; font-weight:800; letter-spacing:3px; margin-bottom:17px; }
+    h1 { margin:0; font-size:clamp(34px,6vw,60px); line-height:1.2; letter-spacing:1px; }
+    h1 span { background:linear-gradient(90deg,#a78bfa,#22d3ee); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { color:var(--muted); margin:18px auto 0; line-height:1.8; max-width:560px; }
+    .section-title { display:flex; align-items:center; gap:12px; margin:0 0 22px; font-size:21px; }
+    .section-title::after { content:""; height:1px; flex:1; background:var(--border); }
+    .games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    .card {
+      position:relative; overflow:hidden; display:flex; flex-direction:column;
+      min-height:350px; padding:27px; border:1px solid var(--border);
+      border-radius:24px; background:var(--panel); box-shadow:var(--shadow);
+      backdrop-filter:blur(14px); transition:transform .25s,border-color .25s;
+    }
+    .card:hover { transform:translateY(-7px); border-color:rgba(34,211,238,.55); }
+    .card::before { content:""; position:absolute; width:190px; height:190px; right:-75px; top:-85px; border-radius:50%; background:var(--glow); filter:blur(2px); opacity:.2; }
+    .game-icon { display:grid; place-items:center; width:76px; height:76px; border-radius:22px; font-size:39px; background:var(--icon-bg); margin-bottom:22px; }
+    .tag { align-self:flex-start; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:5px 10px; font-size:11px; letter-spacing:1px; }
+    .card h3 { margin:15px 0 10px; font-size:24px; }
+    .card p { color:var(--muted); line-height:1.8; margin:0 0 24px; }
+    .play {
+      margin-top:auto; display:flex; justify-content:center; align-items:center; gap:9px;
+      text-decoration:none; color:white; font-weight:800; padding:13px 18px;
+      border-radius:13px; background:linear-gradient(100deg,var(--accent),var(--accent2));
+      box-shadow:0 8px 25px rgba(139,92,246,.22); transition:filter .2s, transform .2s;
+    }
+    .play:hover { filter:brightness(1.12); transform:scale(1.02); }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:48px; }
+    @media (max-width:700px) {
+      .games { grid-template-columns:1fr; }
+      .hero { padding:60px 8px 42px; }
+      .card { min-height:320px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition:none !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><span class="brand-icon">🎮</span><span>GAME BASE</span></div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深色或淺色模式">☀️ 切換淺色模式</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PLAYER ONE · READY?</div>
+      <h1>周晴瑄的<span>遊戲基地</span></h1>
+      <p>歡迎來到專屬遊戲大廳！選擇你想挑戰的遊戲，準備好就開始闖關吧！</p>
+    </section>
+
+    <section aria-labelledby="gamesHeading">
+      <h2 class="section-title" id="gamesHeading">⚡ 遊戲選單 <span style="font-size:13px;color:var(--muted);font-weight:500;">SELECT A GAME</span></h2>
+      <div class="games">
+        <article class="card" style="--glow:#a78bfa;--icon-bg:rgba(139,92,246,.18);">
+          <div class="game-icon">✊</div>
+          <span class="tag">CHALLENGE 01 · 反應對決</span>
+          <h3>猜拳終極大對決</h3>
+          <p>出拳、出剪刀還是出布？和對手來場刺激的猜拳對決，看看誰才是真正的猜拳高手！</p>
+          <a class="play" href="rps.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+        </article>
+
+        <article class="card" style="--glow:#22d3ee;--icon-bg:rgba(34,211,238,.16);">
+          <div class="game-icon">🎲</div>
+          <span class="tag">CHALLENGE 02 · 幸運試煉</span>
+          <h3>擲雙骰子大對決</h3>
+          <p>擲出兩顆骰子，讓運氣決定你的點數！挑戰最高分，看看今天誰是幸運王！</p>
+          <a class="play" href="dice.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+        </article>
+      </div>
+    </section>
+
+    <footer>© 2026 周晴瑄的遊戲基地 · HAVE FUN & GOOD LUCK!</footer>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      toggle.textContent = isLight ? "🌙 切換深色模式" : "☀️ 切換淺色模式";
+      document.querySelector('meta[name="theme-color"]').content = isLight ? "#eef2ff" : "#101225";
+    });
+  </script>
+</body>
+</html>
